@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Kaplan Nakliyattan Herkese Mutlu, Sağlıklı, Bereketli Yıllar 🎄</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(circle at top, #0a0a2a, #000);
+        overflow: hidden;
+        height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .center-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        text-align: center;
+        z-index: 10;
+        text-shadow: 0 0 15px gold;
+    }
+
+    .line {
+        display: block;
+        white-space: nowrap;      /* SATIR ASLA BÖLÜNMEZ */
+        max-width: 100vw;
+        font-weight: bold;
+        font-size: clamp(18px, 4.2vw, 46px);
+        line-height: 1.15;
+    }
+
+    .emoji {
+        position: absolute;
+        top: -50px;
+        animation: fall linear infinite;
+        opacity: 0.9;
+    }
+
+    @keyframes fall {
+        from { transform: translateY(0); }
+        to { transform: translateY(110vh); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="center-text">
+    <span class="line">🎄 Kaplan Nakliyattan Herkese</span>
+    <span class="line">Mutlu, Sağlıklı, Bereketli Yıllar 🎄</span>
+</div>
+
+<script>
+    const emojis = [
+        "🍪","⛄","🎅","🎄","🎁","🍫","✨","💡","❄️",
+        "🚚","🛣️"
+    ];
+
+    function createEmoji() {
+        const emoji = document.createElement("div");
+        emoji.className = "emoji";
+        emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.animationDuration = (3 + Math.random() * 5) + "s";
+        emoji.style.fontSize = (22 + Math.random() * 22) + "px";
+
+        document.body.appendChild(emoji);
+
+        setTimeout(() => {
+            emoji.remove();
+        }, 9000);
+    }
+
+    setInterval(createEmoji, 200);
+</script>
+
+</body>
+</html>
